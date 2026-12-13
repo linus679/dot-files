@@ -1,3 +1,10 @@
+# Start tmux automatically in Alacritty (must stay above instant prompt).
+# Each window gets its own throwaway session; if tmux fails to start,
+# fall through to a normal shell instead of closing the window.
+if [[ -o interactive && -z "$TMUX" && "$TERM" == alacritty ]] && command -v tmux &>/dev/null; then
+  tmux new-session && exit
+fi
+
 # Enable Powerlevel10k instant prompt (must stay at top)
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
