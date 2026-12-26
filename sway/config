@@ -1,5 +1,5 @@
 # Sway config for the MacBook Air 6,2 (1440x900, Haswell HD 5000).
-# Light Adwaita look to match the GTK theme, Ghostty and Alacritty.
+# Light Adwaita look to match the GTK theme and Ghostty.
 # Reload with $mod+Shift+c. Check syntax with: sway -C
 
 ### Variables
