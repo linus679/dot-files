@@ -58,13 +58,14 @@ client.focused_inactive #deddda #deddda #2e3436 #deddda   #deddda
 client.unfocused        #deddda #f6f5f4 #5e5c64 #deddda   #deddda
 client.urgent           #e01b24 #e01b24 #ffffff #e01b24   #e01b24
 
-seat seat0 xcursor_theme elementary 24
+# NoHand = Adwaita with the pointing-hand cursor replaced by the arrow (cursors/NoHand).
+seat seat0 xcursor_theme NoHand 24
 
 # GTK apps read these from gsettings on Wayland (xfsettingsd is not running).
 exec_always {
     gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita'
     gsettings set org.gnome.desktop.interface icon-theme 'Nordzy'
-    gsettings set org.gnome.desktop.interface cursor-theme 'elementary'
+    gsettings set org.gnome.desktop.interface cursor-theme 'NoHand'
     gsettings set org.gnome.desktop.interface font-name 'Sans 10'
     gsettings set org.gnome.desktop.interface color-scheme 'prefer-light'
 }

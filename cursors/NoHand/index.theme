@@ -1,0 +1,4 @@
+[Icon Theme]
+Name=NoHand
+Comment=Adwaita with the pointing-hand cursor replaced by the arrow
+Inherits=Adwaita

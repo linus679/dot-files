@@ -17,6 +17,7 @@ links=(
   "waybar|$HOME/.config/waybar"
   "mako|$HOME/.config/mako"
   "fuzzel|$HOME/.config/fuzzel"
+  "cursors/NoHand|$HOME/.local/share/icons/NoHand"
 )
 
 for entry in "${links[@]}"; do
