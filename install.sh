@@ -13,6 +13,10 @@ links=(
   ".dir_colors|$HOME/.dir_colors"
   "alacritty|$HOME/.config/alacritty"
   "ghostty|$HOME/.config/ghostty"
+  "sway|$HOME/.config/sway"
+  "waybar|$HOME/.config/waybar"
+  "mako|$HOME/.config/mako"
+  "fuzzel|$HOME/.config/fuzzel"
 )
 
 for entry in "${links[@]}"; do

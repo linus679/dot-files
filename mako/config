@@ -1,0 +1,17 @@
+# Notifications, Adwaita light.
+font=Sans 10
+background-color=#ffffff
+text-color=#2e3436
+border-color=#3584e4
+border-size=2
+border-radius=6
+padding=10
+width=340
+anchor=top-right
+margin=8
+default-timeout=6000
+max-visible=4
+
+[urgency=critical]
+border-color=#e01b24
+default-timeout=0

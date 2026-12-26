@@ -1,0 +1,84 @@
+/* Adwaita light, matching the sway borders. */
+* {
+    font-family: Sans, "MesloLGS Nerd Font";
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background: #f6f5f4;
+    color: #2e3436;
+    border-bottom: 1px solid #deddda;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    color: #5e5c64;
+    background: transparent;
+}
+
+#workspaces button:hover {
+    background: #deddda;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+#workspaces button.focused {
+    color: #ffffff;
+    background: #3584e4;
+}
+
+#workspaces button.urgent {
+    color: #ffffff;
+    background: #e01b24;
+}
+
+#mode {
+    padding: 0 8px;
+    color: #ffffff;
+    background: #e66100;
+}
+
+#window {
+    padding: 0 10px;
+    color: #5e5c64;
+}
+
+#tray,
+#memory,
+#backlight,
+#wireplumber,
+#battery,
+#clock {
+    padding: 0 9px;
+}
+
+#clock {
+    font-weight: bold;
+}
+
+#memory.warning,
+#battery.warning:not(.charging) {
+    color: #e66100;
+}
+
+#memory.critical,
+#battery.critical:not(.charging) {
+    color: #ffffff;
+    background: #e01b24;
+}
+
+#wireplumber.muted {
+    color: #9a9996;
+}
+
+tooltip {
+    background: #ffffff;
+    border: 1px solid #deddda;
+}
+
+tooltip label {
+    color: #2e3436;
+}

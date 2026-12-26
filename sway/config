@@ -1,0 +1,224 @@
+# Sway config for the MacBook Air 6,2 (1440x900, Haswell HD 5000).
+# Light Adwaita look to match the GTK theme, Ghostty and Alacritty.
+# Reload with $mod+Shift+c. Check syntax with: sway -C
+
+### Variables
+set $mod Mod4
+set $alt Mod1
+set $left h
+set $down j
+set $up k
+set $right l
+
+set $term ghostty
+set $menu fuzzel
+set $browser firefox
+set $files thunar
+
+set $wallpaper ~/.wallpaperdownloader/favourites/fwd-wallhaven-wallhaven-dp19wl.jpg
+set $lock swaylock -f -c f6f5f4 -i $wallpaper -s fill
+
+### Output
+# Falls back to the solid colour if the image is missing.
+output * bg $wallpaper fill #f6f5f4
+
+### Input
+input type:keyboard {
+    xkb_layout us
+}
+
+input type:touchpad {
+    tap enabled
+    natural_scroll disabled
+    dwt enabled
+    click_method clickfinger
+    middle_emulation disabled
+}
+
+### Idle and lock
+# Lock after 5 min, screen off after 10 min, always lock before sleep.
+exec swayidle -w \
+    timeout 300 '$lock' \
+    timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+    before-sleep '$lock'
+
+### Appearance
+font pango:Sans 10
+default_border pixel 2
+default_floating_border pixel 2
+titlebar_padding 6 3
+gaps inner 4
+smart_gaps on
+smart_borders on
+focus_follows_mouse yes
+
+# class                 border  bg      text    indicator child_border
+client.focused          #3584e4 #3584e4 #ffffff #1c71d8   #3584e4
+client.focused_inactive #deddda #deddda #2e3436 #deddda   #deddda
+client.unfocused        #deddda #f6f5f4 #5e5c64 #deddda   #deddda
+client.urgent           #e01b24 #e01b24 #ffffff #e01b24   #e01b24
+
+seat seat0 xcursor_theme elementary 24
+
+# GTK apps read these from gsettings on Wayland (xfsettingsd is not running).
+exec_always {
+    gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita'
+    gsettings set org.gnome.desktop.interface icon-theme 'Nordzy'
+    gsettings set org.gnome.desktop.interface cursor-theme 'elementary'
+    gsettings set org.gnome.desktop.interface font-name 'Sans 10'
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-light'
+}
+
+### Launching
+bindsym $mod+Return exec $term
+bindsym $mod+d exec $menu
+bindsym $alt+space exec $menu
+bindsym XF86LaunchB exec $menu
+bindsym $mod+$alt+w exec $browser
+bindsym $mod+$alt+f exec $files
+bindsym $mod+$alt+t exec $term
+
+bindsym $mod+Shift+q kill
+bindsym $mod+Shift+c reload
+bindsym Control+$alt+l exec $lock
+
+# Drag windows with $mod + left button, resize with $mod + right button.
+floating_modifier $mod normal
+
+### Focus and movement
+bindsym $mod+$left focus left
+bindsym $mod+$down focus down
+bindsym $mod+$up focus up
+bindsym $mod+$right focus right
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+bindsym $mod+Shift+$left move left
+bindsym $mod+Shift+$down move down
+bindsym $mod+Shift+$up move up
+bindsym $mod+Shift+$right move right
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+bindsym $alt+Tab focus next
+bindsym $alt+Shift+Tab focus prev
+bindsym $mod+Tab workspace back_and_forth
+
+### Workspaces
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10
+
+bindsym $mod+Control+Right workspace next
+bindsym $mod+Control+Left workspace prev
+
+### Layout
+bindsym $mod+b splith
+bindsym $mod+v splitv
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+bindsym $mod+f fullscreen
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+bindsym $mod+a focus parent
+
+### Scratchpad
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+minus scratchpad show
+
+### Resize mode
+mode "resize" {
+    bindsym $left resize shrink width 20px
+    bindsym $down resize grow height 20px
+    bindsym $up resize shrink height 20px
+    bindsym $right resize grow width 20px
+    bindsym Left resize shrink width 20px
+    bindsym Down resize grow height 20px
+    bindsym Up resize shrink height 20px
+    bindsym Right resize grow width 20px
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+r mode "resize"
+
+### Session mode: lock, exit, suspend, reboot, power off
+set $session "session: [l]ock  [e]xit  [s]uspend  [r]eboot  [p]ower off"
+mode $session {
+    bindsym l exec $lock, mode "default"
+    bindsym e exec swaymsg exit
+    bindsym s exec systemctl suspend, mode "default"
+    bindsym r exec systemctl reboot
+    bindsym p exec systemctl poweroff
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+Shift+e mode $session
+bindsym Control+$alt+Delete mode $session
+
+### Media, brightness and keyboard backlight keys
+bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
+bindsym --locked XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym --locked XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym --locked XF86AudioPlay exec playerctl play-pause
+bindsym --locked XF86AudioNext exec playerctl next
+bindsym --locked XF86AudioPrev exec playerctl previous
+bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+bindsym --locked XF86MonBrightnessDown exec brightnessctl --min-value=1 set 5%-
+bindsym --locked XF86KbdBrightnessUp exec brightnessctl -d smc::kbd_backlight set 10%+
+bindsym --locked XF86KbdBrightnessDown exec brightnessctl -d smc::kbd_backlight set 10%-
+
+### Screenshots (this keyboard has no Print key)
+# Region to clipboard, region to file, whole screen to file.
+bindsym $mod+Shift+s exec grim -g "$(slurp)" - | wl-copy
+bindsym $mod+Control+s exec mkdir -p ~/Pictures/Screenshots && grim -g "$(slurp)" ~/Pictures/Screenshots/$(date +%Y%m%d-%H%M%S).png
+bindsym $mod+Shift+p exec mkdir -p ~/Pictures/Screenshots && grim ~/Pictures/Screenshots/$(date +%Y%m%d-%H%M%S).png
+
+### Window rules
+for_window [app_id="(?i)pavucontrol"] floating enable
+for_window [app_id="blueman-manager"] floating enable
+for_window [app_id="nm-connection-editor"] floating enable
+for_window [app_id="xfce4-taskmanager"] floating enable
+for_window [class="MEGAsync"] floating enable
+for_window [title="File Operation Progress"] floating enable
+for_window [window_role="pop-up"] floating enable
+for_window [window_type="dialog"] floating enable
+
+bindsym Control+Shift+Escape exec xfce4-taskmanager
+
+### Bar
+bar {
+    swaybar_command waybar
+}
+
+### Autostart (sway does not run ~/.config/autostart)
+exec mako
+exec nm-applet --indicator
+exec blueman-applet
+exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+exec megasync
+
+# Distro drop-ins: imports the Wayland environment into systemd/dbus for portals.
+include /etc/sway/config.d/*
