@@ -17,6 +17,7 @@ links=(
   "waybar|$HOME/.config/waybar"
   "mako|$HOME/.config/mako"
   "fuzzel|$HOME/.config/fuzzel"
+  "gtk-3.0/gtk.css|$HOME/.config/gtk-3.0/gtk.css"
 )
 
 for entry in "${links[@]}"; do
