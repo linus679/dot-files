@@ -72,11 +72,8 @@ exec_always {
 ### Launching
 bindsym $mod+Return exec $term
 bindsym $mod+d exec $menu
-bindsym $alt+space exec $menu
-bindsym XF86LaunchB exec $menu
 bindsym $mod+$alt+w exec $browser
 bindsym $mod+$alt+f exec $files
-bindsym $mod+$alt+t exec $term
 
 bindsym $mod+q kill
 bindsym $mod+Shift+c reload
@@ -180,7 +177,6 @@ mode $session {
     bindsym Escape mode "default"
 }
 bindsym $mod+Shift+e mode $session
-bindsym Control+$alt+Delete mode $session
 
 ### Media, brightness and keyboard backlight keys
 bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
