@@ -12,6 +12,7 @@ links=(
   ".tmux.conf|$HOME/.tmux.conf"
   ".dir_colors|$HOME/.dir_colors"
   "ghostty|$HOME/.config/ghostty"
+  "foot|$HOME/.config/foot"
   "sway|$HOME/.config/sway"
   "waybar|$HOME/.config/waybar"
   "mako|$HOME/.config/mako"
