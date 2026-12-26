@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Lock
+Comment=Lock the screen
+Icon=/usr/share/icons/Adwaita/symbolic/status/system-lock-screen-symbolic.svg
+Exec=sh -c "exec ~/.config/sway/lock"
+Keywords=power;screen;
+Terminal=false
+Categories=System;

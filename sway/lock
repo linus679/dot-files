@@ -1,0 +1,4 @@
+#!/bin/sh
+# Lock the screen. Used by sway ($lock) and the fuzzel "Lock" entry.
+# Keep the image in sync with $wallpaper in sway/config.
+exec swaylock -f -c f6f5f4 -i ~/.wallpaperdownloader/favourites/fwd-wallhaven-wallhaven-dp19wl.jpg -s fill

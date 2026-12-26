@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Sleep
+Comment=Suspend to RAM
+Icon=/usr/share/icons/Adwaita/symbolic/status/weather-clear-night-symbolic.svg
+Exec=systemctl suspend
+Keywords=power;suspend;
+Terminal=false
+Categories=System;

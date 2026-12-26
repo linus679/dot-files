@@ -8,6 +8,7 @@ Run `./install.sh` to symlink everything into place. Existing non-symlink target
 | `.gitconfig`, `.tmux.conf`, `.dir_colors` | `~/` |
 | `ghostty/`, `foot/` | `~/.config/<name>/` |
 | `sway/`, `waybar/`, `mako/`, `fuzzel/` | `~/.config/<name>/` |
+| `applications/*.desktop` (fuzzel power entries) | `~/.local/share/applications/` |
 
 ## Sway
 
@@ -20,3 +21,5 @@ sudo pacman -S --needed sway swaybg swaylock swayidle waybar fuzzel mako foot gr
 `foot` is the fallback terminal in case Ghostty breaks. `foot/foot.ini` gives it the same Adwaita colours and font as Ghostty; it is not bound to a key.
 
 Pick "Sway" in the session menu at the login screen. `Super` is the modifier: `Super+Return` terminal, `Super+d` launcher, `Super+Shift+e` session menu, `Super+Shift+c` reload.
+
+The launcher also lists Lock, Log Out, Sleep, Restart and Shut Down (`applications/power-*.desktop`); typing `power` shows all five. They run immediately, with no confirmation.

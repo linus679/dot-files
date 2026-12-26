@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Log Out
+Comment=Exit sway
+Icon=/usr/share/icons/Adwaita/symbolic/actions/system-log-out-symbolic.svg
+Exec=swaymsg exit
+Keywords=power;logoff;exit;quit;
+Terminal=false
+Categories=System;

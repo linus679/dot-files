@@ -17,6 +17,11 @@ links=(
   "waybar|$HOME/.config/waybar"
   "mako|$HOME/.config/mako"
   "fuzzel|$HOME/.config/fuzzel"
+  "applications/power-lock.desktop|$HOME/.local/share/applications/power-lock.desktop"
+  "applications/power-logout.desktop|$HOME/.local/share/applications/power-logout.desktop"
+  "applications/power-sleep.desktop|$HOME/.local/share/applications/power-sleep.desktop"
+  "applications/power-restart.desktop|$HOME/.local/share/applications/power-restart.desktop"
+  "applications/power-shutdown.desktop|$HOME/.local/share/applications/power-shutdown.desktop"
   "cursors/NoHand|$HOME/.local/share/icons/NoHand"
 )
 

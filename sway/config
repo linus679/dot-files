@@ -16,7 +16,7 @@ set $browser firefox
 set $files thunar
 
 set $wallpaper ~/.wallpaperdownloader/favourites/fwd-wallhaven-wallhaven-dp19wl.jpg
-set $lock swaylock -f -c f6f5f4 -i $wallpaper -s fill
+set $lock ~/.config/sway/lock
 
 ### Output
 # Falls back to the solid colour if the image is missing.

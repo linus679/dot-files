@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Shut Down
+Comment=Power off the computer
+Icon=/usr/share/icons/Adwaita/symbolic/actions/system-shutdown-symbolic.svg
+Exec=systemctl poweroff
+Keywords=power;poweroff;halt;off;
+Terminal=false
+Categories=System;
