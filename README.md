@@ -22,4 +22,4 @@ sudo pacman -S --needed sway swaybg swaylock swayidle waybar fuzzel mako foot gr
 
 Pick "Sway" in the session menu at the login screen. `Super` is the modifier: `Super+Return` terminal, `Super+d` launcher, `Super+Shift+e` session menu, `Super+Shift+c` reload.
 
-The launcher also lists Lock, Log Out, Sleep, Restart and Shut Down (`applications/power-*.desktop`); typing `power` shows all five. They run immediately, with no confirmation.
+The launcher also lists Lock, Log Out, Sleep, Restart and Shut Down (`applications/power-*.desktop`); typing `power` shows all five. Restart and Shut Down ask for confirmation first (`fuzzel/confirm`); the others run immediately.

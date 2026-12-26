@@ -1,0 +1,7 @@
+#!/bin/sh
+# Ask before running a command: confirm "Shut down" systemctl poweroff
+# "No" is listed first, so Enter alone or Escape cancels.
+prompt=$1; shift
+answer=$(printf 'No\nYes\n' | fuzzel --dmenu --lines 2 --prompt "$prompt? ")
+[ "$answer" = Yes ] && exec "$@"
+exit 0
