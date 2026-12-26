@@ -4,7 +4,8 @@
     "height": 26,
     "spacing": 0,
     "modules-left": ["sway/workspaces", "sway/mode", "sway/window"],
-    "modules-right": ["tray", "memory", "backlight", "wireplumber", "battery", "clock"],
+    "modules-center": ["clock"],
+    "modules-right": ["tray", "memory", "backlight", "wireplumber", "battery"],
 
     "sway/workspaces": {
         "disable-scroll": true
@@ -47,7 +48,7 @@
         "states": { "warning": 25, "critical": 10 }
     },
     "clock": {
-        "format": "{:%a %d %b  %H:%M}",
+        "format": "{:%y%m%d - %H%M}",
         "tooltip-format": "<tt>{calendar}</tt>"
     }
 }
