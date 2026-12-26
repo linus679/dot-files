@@ -9,7 +9,6 @@ Run `./install.sh` to symlink everything into place. Existing non-symlink target
 | `alacritty/` | `~/.config/alacritty/` |
 | `ghostty/` | `~/.config/ghostty/` |
 | `sway/`, `waybar/`, `mako/`, `fuzzel/` | `~/.config/<name>/` |
-| `gtk-3.0/gtk.css` | `~/.config/gtk-3.0/gtk.css` (thinner Sticky note title bar) |
 
 ## Alacritty theme
 
