@@ -2,6 +2,8 @@
 #sticky-note #title-bar {
     min-height: 0;
     padding: 0 4px;
+    /* Adwaita paints a grey gradient over Sticky's note colour */
+    background-image: none;
 }
 
 #sticky-note #title {
