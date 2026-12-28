@@ -6,6 +6,7 @@ Run `./install.sh` to symlink everything into place. Existing non-symlink target
 |---|---|
 | `.zshrc`, `.bashrc`, `.bash_profile` | `~/` |
 | `.gitconfig`, `.tmux.conf`, `.dir_colors` | `~/` |
+| `notes.md` (shortcut list, shown with `Super+n`) | `~/` |
 | `ghostty/`, `foot/` | `~/.config/<name>/` |
 | `sway/`, `waybar/`, `mako/`, `fuzzel/` | `~/.config/<name>/` |
 | `applications/*.desktop` (fuzzel entries) | `~/.local/share/applications/` |
