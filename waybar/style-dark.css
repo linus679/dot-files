@@ -1,0 +1,7 @@
+/* style.css with dark colours. */
+@import "style.css";
+@define-color bar_bg #242424;
+@define-color bar_fg #ffffff;
+@define-color bar_dim #c0bfbc;
+@define-color bar_border #3d3d3d;
+@define-color tip_bg #303030;

@@ -37,4 +37,11 @@ for entry in "${links[@]}"; do
   echo "Linked $src -> $target"
 done
 
+# fuzzel and foot will not start without these; sway/theme repoints them.
+mkdir -p "$HOME/.local/state/theme"
+for app in fuzzel foot; do
+  link="$HOME/.local/state/theme/$app.ini"
+  [[ -e "$link" ]] || ln -sfn "$HOME/.config/$app/light.ini" "$link"
+done
+
 echo "Done! Restart your shell or run: source ~/.zshrc"

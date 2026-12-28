@@ -1,0 +1,51 @@
+#!/bin/sh
+# Switch the desktop between light and dark.
+#   theme toggle|light|dark   switch
+#   theme                     re-apply the current theme (sway runs this on start and reload)
+#
+# The choice is stored in gsettings (color-scheme), so it survives a reboot.
+# Ghostty, waybar and GTK apps follow that setting; the rest is set here.
+get() {
+    case $(gsettings get org.gnome.desktop.interface color-scheme) in
+        *dark*) echo dark ;;
+        *) echo light ;;
+    esac
+}
+
+case $1 in
+    '') theme=$(get) ;;
+    light|dark) theme=$1 ;;
+    toggle) [ "$(get)" = dark ] && theme=light || theme=dark ;;
+    *) echo "usage: theme [toggle|light|dark]" >&2; exit 2 ;;
+esac
+
+if [ "$theme" = dark ]; then
+    gtk=Adwaita-dark bg=#242424 border=#3d3d3d text=#ffffff dim=#c0bfbc
+else
+    gtk=Adwaita bg=#f6f5f4 border=#deddda text=#2e3436 dim=#5e5c64
+fi
+
+gsettings set org.gnome.desktop.interface gtk-theme "$gtk"
+gsettings set org.gnome.desktop.interface color-scheme "prefer-$theme"
+
+# fuzzel.ini and foot.ini include these links.
+state=~/.local/state/theme
+mkdir -p "$state"
+ln -sfn ~/.config/fuzzel/"$theme".ini "$state/fuzzel.ini"
+ln -sfn ~/.config/foot/"$theme".ini "$state/foot.ini"
+
+# Window borders. class: border bg text indicator child_border
+swaymsg -q "client.focused_inactive $border $border $text $border $border"
+swaymsg -q "client.unfocused $border $bg $dim $border $border"
+
+# mako/config has a [mode=dark] section. At login mako may still be starting.
+i=0
+until makoctl mode >/dev/null 2>&1 || [ $i -ge 30 ]; do
+    sleep 0.1
+    i=$((i + 1))
+done
+if [ "$theme" = dark ]; then
+    makoctl mode -a dark >/dev/null
+else
+    makoctl mode -r dark >/dev/null
+fi

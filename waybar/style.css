@@ -1,4 +1,11 @@
-/* Adwaita light, matching the sway borders. */
+/* Adwaita, matching the sway borders. These are the light colours;
+   waybar loads style-dark.css instead when the system prefers dark. */
+@define-color bar_bg #f6f5f4;
+@define-color bar_fg #2e3436;
+@define-color bar_dim #5e5c64;
+@define-color bar_border #deddda;
+@define-color tip_bg #ffffff;
+
 * {
     font-family: Sans, "MesloLGS Nerd Font";
     font-size: 13px;
@@ -8,19 +15,19 @@
 }
 
 window#waybar {
-    background: #f6f5f4;
-    color: #2e3436;
-    border-bottom: 1px solid #deddda;
+    background: @bar_bg;
+    color: @bar_fg;
+    border-bottom: 1px solid @bar_border;
 }
 
 #workspaces button {
     padding: 0 8px;
-    color: #5e5c64;
+    color: @bar_dim;
     background: transparent;
 }
 
 #workspaces button:hover {
-    background: #deddda;
+    background: @bar_border;
     box-shadow: none;
     text-shadow: none;
 }
@@ -43,7 +50,7 @@ window#waybar {
 
 #window {
     padding: 0 10px;
-    color: #5e5c64;
+    color: @bar_dim;
 }
 
 #tray,
@@ -61,7 +68,7 @@ window#waybar {
 }
 
 #custom-tray-arrow {
-    color: #5e5c64;
+    color: @bar_dim;
 }
 
 #memory.warning,
@@ -80,10 +87,10 @@ window#waybar {
 }
 
 tooltip {
-    background: #ffffff;
-    border: 1px solid #deddda;
+    background: @tip_bg;
+    border: 1px solid @bar_border;
 }
 
 tooltip label {
-    color: #2e3436;
+    color: @bar_fg;
 }

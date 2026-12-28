@@ -1,5 +1,5 @@
 # Sway config for the MacBook Air 6,2 (1440x900, Haswell HD 5000).
-# Light Adwaita look to match the GTK theme and Ghostty.
+# Adwaita look to match the GTK theme and Ghostty. $mod+Shift+t toggles light/dark.
 # Reload with $mod+Shift+c. Check syntax with: sway -C
 
 ### Variables
@@ -53,6 +53,7 @@ smart_gaps on
 smart_borders on
 focus_follows_mouse yes
 
+# Light colours; sway/theme replaces the inactive and unfocused ones for dark.
 # class                 border  bg      text    indicator child_border
 client.focused          #3584e4 #3584e4 #ffffff #1c71d8   #3584e4
 client.focused_inactive #deddda #deddda #2e3436 #deddda   #deddda
@@ -64,11 +65,10 @@ seat seat0 xcursor_theme NoHand 24
 
 # GTK apps read these from gsettings on Wayland (xfsettingsd is not running).
 exec_always {
-    gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita'
     gsettings set org.gnome.desktop.interface icon-theme 'Nordzy'
     gsettings set org.gnome.desktop.interface cursor-theme 'NoHand'
     gsettings set org.gnome.desktop.interface font-name 'Sans 10'
-    gsettings set org.gnome.desktop.interface color-scheme 'prefer-light'
+    ~/.config/sway/theme
 }
 
 ### Launching
@@ -80,6 +80,7 @@ bindsym $mod+$alt+f exec $files
 bindsym $mod+q kill
 bindsym $mod+Shift+c reload
 bindsym Control+$alt+l exec $lock
+bindsym $mod+Shift+t exec ~/.config/sway/theme toggle
 
 # Drag windows with $mod + left button, resize with $mod + right button.
 floating_modifier $mod normal
