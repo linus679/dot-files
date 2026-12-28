@@ -22,4 +22,6 @@ sudo pacman -S --needed sway swaybg awww variety swaylock swayidle waybar fuzzel
 
 Pick "Sway" in the session menu at the login screen. `Super` is the modifier: `Super+Return` terminal, `Super+d` launcher, `Super+Shift+e` session menu, `Super+Shift+c` reload, `Super+Shift+t` light/dark toggle (`sway/theme`).
 
+Icons are [Nordzy](https://github.com/alvatip/Nordzy-icon), installed separately: run its `./install.sh -t default` for the light and dark variants.
+
 The launcher also lists Lock, Log Out, Sleep, Restart and Shut Down (`applications/power-*.desktop`); typing `power` shows all five. Restart and Shut Down ask for confirmation first (`fuzzel/confirm`); the others run immediately.

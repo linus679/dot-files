@@ -20,12 +20,15 @@ case $1 in
 esac
 
 if [ "$theme" = dark ]; then
-    gtk=Adwaita-dark bg=#242424 border=#3d3d3d text=#ffffff dim=#c0bfbc
+    gtk=Adwaita-dark icons=Nordzy-dark bg=#242424 border=#3d3d3d text=#ffffff dim=#c0bfbc
 else
-    gtk=Adwaita bg=#f6f5f4 border=#deddda text=#2e3436 dim=#5e5c64
+    gtk=Adwaita icons=Nordzy bg=#f6f5f4 border=#deddda text=#2e3436 dim=#5e5c64
 fi
 
 gsettings set org.gnome.desktop.interface gtk-theme "$gtk"
+# Keep plain Nordzy where the dark variant is not installed.
+[ -d ~/.local/share/icons/$icons ] || [ -d /usr/share/icons/$icons ] || icons=Nordzy
+gsettings set org.gnome.desktop.interface icon-theme "$icons"
 gsettings set org.gnome.desktop.interface color-scheme "prefer-$theme"
 
 # fuzzel.ini and foot.ini include these links.
