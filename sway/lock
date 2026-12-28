@@ -7,5 +7,17 @@ fallback=~/.wallpaperdownloader/favourites/fwd-wallhaven-wallhaven-dp19wl.jpg
 image=$(timeout 1 awww query 2>/dev/null | sed -n 's/.*currently displaying: image: //p' | head -n 1)
 [ -f "$image" ] || image=$fallback
 
+# Same colours as sway/theme, which stores the choice in gsettings.
+case $(gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null) in
+    *dark*) bg=242424 border=3d3d3d text=ffffff ;;
+    *) bg=f6f5f4 border=deddda text=2e3436 ;;
+esac
+
+# Ring: blue while typing or checking, orange when cleared, red when wrong.
 # The leading colon keeps swaylock from reading a colon in the path as an output name.
-exec swaylock -f -c f6f5f4 -i ":$image" -s fill
+exec swaylock -f -c "$bg" -i ":$image" -s fill \
+    --inside-color "$bg" --inside-clear-color "$bg" --inside-ver-color "$bg" --inside-wrong-color "$bg" \
+    --ring-color "$border" --ring-clear-color e66100 --ring-ver-color 3584e4 --ring-wrong-color e01b24 \
+    --line-color 00000000 --line-clear-color 00000000 --line-ver-color 00000000 --line-wrong-color 00000000 \
+    --text-color "$text" --text-clear-color "$text" --text-ver-color "$text" --text-wrong-color "$text" \
+    --key-hl-color 3584e4 --bs-hl-color e01b24 --separator-color 00000000
