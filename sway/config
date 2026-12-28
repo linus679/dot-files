@@ -18,9 +18,10 @@ set $files thunar
 set $wallpaper ~/.wallpaperdownloader/favourites/fwd-wallhaven-wallhaven-dp19wl.jpg
 set $lock ~/.config/sway/lock
 
-### Output
-# Falls back to the solid colour if the image is missing.
-output * bg $wallpaper fill #f6f5f4
+### Wallpaper
+# Variety + awww. $wallpaper is only the fallback image.
+# Do not add an "output * bg" line: its swaybg would compete with awww.
+exec ~/.config/sway/wallpaper $wallpaper
 
 ### Input
 input type:keyboard {

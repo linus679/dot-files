@@ -1,0 +1,21 @@
+#!/bin/sh
+# Start the wallpaper. Used by sway/config; $1 is the fallback image.
+# Variety picks the images and awww draws them. Where they are not installed,
+# swaybg shows the fallback image instead.
+if ! command -v awww-daemon >/dev/null || ! command -v variety >/dev/null; then
+    exec swaybg -i "$1" -m fill -c f6f5f4
+fi
+
+# Variety uses swaybg if awww is not up yet, so wait for it (5 s at most).
+awww query >/dev/null 2>&1 || awww-daemon &
+i=0
+until awww query >/dev/null 2>&1 || [ $i -ge 50 ]; do
+    sleep 0.1
+    i=$((i + 1))
+done
+
+# awww restores the last image itself; on the first run there is none.
+sleep 0.5
+awww query | grep -q 'image: ' || awww img "$1"
+
+exec variety

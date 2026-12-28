@@ -15,7 +15,7 @@ Run `./install.sh` to symlink everything into place. Existing non-symlink target
 Wayland tiling session with Waybar, fuzzel (launcher) and mako (notifications), all in Adwaita light. Packages:
 
 ```
-sudo pacman -S --needed sway swaybg swaylock swayidle waybar fuzzel mako foot grim slurp wl-clipboard brightnessctl playerctl xorg-xwayland xdg-desktop-portal-wlr
+sudo pacman -S --needed sway swaybg awww variety swaylock swayidle waybar fuzzel mako foot grim slurp wl-clipboard brightnessctl playerctl xorg-xwayland xdg-desktop-portal-wlr
 ```
 
 `foot` is the fallback terminal in case Ghostty breaks. `foot/foot.ini` gives it the same Adwaita colours and font as Ghostty; it is not bound to a key.

@@ -1,4 +1,11 @@
 #!/bin/sh
 # Lock the screen. Used by sway ($lock) and the fuzzel "Lock" entry.
-# Keep the image in sync with $wallpaper in sway/config.
-exec swaylock -f -c f6f5f4 -i ~/.wallpaperdownloader/favourites/fwd-wallhaven-wallhaven-dp19wl.jpg -s fill
+# Shows the wallpaper awww is displaying, or the fallback image if there is none.
+# Keep the fallback in sync with $wallpaper in sway/config.
+fallback=~/.wallpaperdownloader/favourites/fwd-wallhaven-wallhaven-dp19wl.jpg
+
+image=$(timeout 1 awww query 2>/dev/null | sed -n 's/.*currently displaying: image: //p' | head -n 1)
+[ -f "$image" ] || image=$fallback
+
+# The leading colon keeps swaylock from reading a colon in the path as an output name.
+exec swaylock -f -c f6f5f4 -i ":$image" -s fill
