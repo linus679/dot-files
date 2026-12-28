@@ -31,10 +31,12 @@ gsettings set org.gnome.desktop.interface gtk-theme "$gtk"
 gsettings set org.gnome.desktop.interface icon-theme "$icons"
 gsettings set org.gnome.desktop.interface color-scheme "prefer-$theme"
 
-# fuzzel.ini and foot.ini include these links.
+# fuzzel.ini and foot.ini include these files.
 state=~/.local/state/theme
 mkdir -p "$state"
-ln -sfn ~/.config/fuzzel/"$theme".ini "$state/fuzzel.ini"
+# Remove it first: install.sh leaves a link here, and writing would follow it.
+rm -f "$state/fuzzel.ini"
+printf '[main]\ninclude=~/.config/fuzzel/%s.ini\nicon-theme=%s\n' "$theme" "$icons" >"$state/fuzzel.ini"
 ln -sfn ~/.config/foot/"$theme".ini "$state/foot.ini"
 
 # Window borders. class: border bg text indicator child_border
