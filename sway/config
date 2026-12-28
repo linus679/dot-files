@@ -153,10 +153,10 @@ bindsym $mod+minus scratchpad show
 
 # Notes: a floating nvim on ~/notes.md, shown/hidden on any workspace.
 # Started on first use; saved after every edit, so closing it loses nothing.
-bindsym $mod+n exec swaymsg '[app_id="^scratch.notes$"] scratchpad show' || $term --class=scratch.notes --confirm-close-surface=false -e nvim -c 'autocmd FocusLost,InsertLeave,TextChanged * silent! update' ~/notes.md
+bindsym $mod+Shift+n exec swaymsg '[app_id="^scratch.notes$"] scratchpad show' || $term --class=scratch.notes --confirm-close-surface=false -e nvim -c 'autocmd FocusLost,InsertLeave,TextChanged * silent! update' ~/notes.md
 
 # Shortcuts: the same kind of window, read-only, on sway/shortcuts.md.
-bindsym $mod+Shift+n exec swaymsg '[app_id="^scratch.shortcuts$"] scratchpad show' || $term --class=scratch.shortcuts --confirm-close-surface=false -e nvim -R ~/.config/sway/shortcuts.md
+bindsym $mod+n exec swaymsg '[app_id="^scratch.shortcuts$"] scratchpad show' || $term --class=scratch.shortcuts --confirm-close-surface=false -e nvim -R ~/.config/sway/shortcuts.md
 
 ### Resize mode
 mode "resize" {

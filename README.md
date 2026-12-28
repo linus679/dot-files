@@ -20,7 +20,7 @@ sudo pacman -S --needed sway swaybg awww variety swaylock swayidle waybar fuzzel
 
 `foot` is the fallback terminal in case Ghostty breaks. `foot/foot.ini` gives it the same Adwaita colours and font as Ghostty; it is not bound to a key.
 
-Pick "Sway" in the session menu at the login screen. `Super` is the modifier: `Super+Return` terminal, `Super+d` launcher, `Super+Shift+e` session menu, `Super+Shift+c` reload, `Super+Shift+t` light/dark toggle (`sway/theme`), `Super+Shift+n` list of all shortcuts (`sway/shortcuts.md`).
+Pick "Sway" in the session menu at the login screen. `Super` is the modifier: `Super+Return` terminal, `Super+d` launcher, `Super+Shift+e` session menu, `Super+Shift+c` reload, `Super+Shift+t` light/dark toggle (`sway/theme`), `Super+n` list of all shortcuts (`sway/shortcuts.md`), `Super+Shift+n` private notes (`~/notes.md`).
 
 Icons are [Nordzy](https://github.com/alvatip/Nordzy-icon), installed separately: run its `./install.sh -t default` for the light and dark variants.
 
