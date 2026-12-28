@@ -11,7 +11,6 @@ links=(
   ".bash_profile|$HOME/.bash_profile"
   ".tmux.conf|$HOME/.tmux.conf"
   ".dir_colors|$HOME/.dir_colors"
-  "notes.md|$HOME/notes.md"
   "ghostty|$HOME/.config/ghostty"
   "foot|$HOME/.config/foot"
   "sway|$HOME/.config/sway"

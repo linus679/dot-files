@@ -8,7 +8,8 @@
 |---|---|
 | `Super+Return` | Terminal (Ghostty) |
 | `Super+D` | Launcher (fuzzel) |
-| `Super+N` | Show or hide these notes |
+| `Super+N` | Show or hide notes |
+| `Super+Shift+N` | Show or hide this list |
 | `Super+Alt+W` | Firefox |
 | `Super+Alt+F` | Files (Thunar) |
 | `Ctrl+Shift+Esc` | Task manager |

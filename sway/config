@@ -155,6 +155,9 @@ bindsym $mod+minus scratchpad show
 # Started on first use; saved after every edit, so closing it loses nothing.
 bindsym $mod+n exec swaymsg '[app_id="^scratch.notes$"] scratchpad show' || $term --class=scratch.notes --confirm-close-surface=false -e nvim -c 'autocmd FocusLost,InsertLeave,TextChanged * silent! update' ~/notes.md
 
+# Shortcuts: the same kind of window, read-only, on sway/shortcuts.md.
+bindsym $mod+Shift+n exec swaymsg '[app_id="^scratch.shortcuts$"] scratchpad show' || $term --class=scratch.shortcuts --confirm-close-surface=false -e nvim -R ~/.config/sway/shortcuts.md
+
 ### Resize mode
 mode "resize" {
     bindsym $left resize shrink width 20px
@@ -207,6 +210,7 @@ for_window [app_id="blueman-manager"] floating enable
 for_window [app_id="nm-connection-editor"] floating enable
 for_window [app_id="xfce4-taskmanager"] floating enable
 for_window [app_id="^scratch.notes$"] floating enable, resize set 800 600, move scratchpad, scratchpad show
+for_window [app_id="^scratch.shortcuts$"] floating enable, resize set 800 600, move scratchpad, scratchpad show
 for_window [class="MEGAsync"] floating enable
 for_window [title="File Operation Progress"] floating enable
 for_window [window_role="pop-up"] floating enable
