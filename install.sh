@@ -22,6 +22,7 @@ links=(
   "applications/power-sleep.desktop|$HOME/.local/share/applications/power-sleep.desktop"
   "applications/power-restart.desktop|$HOME/.local/share/applications/power-restart.desktop"
   "applications/power-shutdown.desktop|$HOME/.local/share/applications/power-shutdown.desktop"
+  "applications/swap-mouse.desktop|$HOME/.local/share/applications/swap-mouse.desktop"
   "cursors/NoHand|$HOME/.local/share/icons/NoHand"
 )
 

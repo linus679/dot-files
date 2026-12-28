@@ -8,7 +8,7 @@ Run `./install.sh` to symlink everything into place. Existing non-symlink target
 | `.gitconfig`, `.tmux.conf`, `.dir_colors` | `~/` |
 | `ghostty/`, `foot/` | `~/.config/<name>/` |
 | `sway/`, `waybar/`, `mako/`, `fuzzel/` | `~/.config/<name>/` |
-| `applications/*.desktop` (fuzzel power entries) | `~/.local/share/applications/` |
+| `applications/*.desktop` (fuzzel entries) | `~/.local/share/applications/` |
 
 ## Sway
 
@@ -25,3 +25,5 @@ Pick "Sway" in the session menu at the login screen. `Super` is the modifier: `S
 Icons are [Nordzy](https://github.com/alvatip/Nordzy-icon), installed separately: run its `./install.sh -t default` for the light and dark variants.
 
 The launcher also lists Lock, Log Out, Sleep, Restart and Shut Down (`applications/power-*.desktop`); typing `power` shows all five. Restart and Shut Down ask for confirmation first (`fuzzel/confirm`); the others run immediately.
+
+"Swap Mouse Buttons" in the launcher swaps left and right click, or swaps them back (`sway/swap-mouse`). The choice is kept across logins.

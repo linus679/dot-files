@@ -70,6 +70,9 @@ exec_always {
     ~/.config/sway/theme
 }
 
+# Left/right mouse buttons, as last chosen with "Swap Mouse Buttons" in fuzzel.
+exec_always ~/.config/sway/swap-mouse
+
 ### Launching
 bindsym $mod+Return exec $term
 bindsym $mod+d exec $menu

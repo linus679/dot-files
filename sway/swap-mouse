@@ -1,0 +1,20 @@
+#!/bin/sh
+# Swap the left and right mouse buttons. Touchpads are not affected.
+#   swap-mouse toggle   swap, or swap back (the fuzzel "Swap Mouse Buttons" entry)
+#   swap-mouse          re-apply the saved choice (sway runs this on start and reload)
+state=~/.local/state/mouse-swapped
+
+if [ "$1" = toggle ]; then
+    if [ -e "$state" ]; then
+        rm "$state"
+        text='Normal: left button clicks'
+    else
+        mkdir -p "${state%/*}"
+        : >"$state"
+        text='Swapped: right button clicks'
+    fi
+fi
+
+[ -e "$state" ] && value=enabled || value=disabled
+swaymsg -q "input type:pointer left_handed $value" || exit 1
+[ -z "$text" ] || notify-send -t 3000 'Mouse buttons' "$text"

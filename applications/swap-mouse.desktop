@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Swap Mouse Buttons
+Comment=Swap the left and right mouse buttons, or swap them back
+Icon=input-mouse
+Exec=sh -c "exec ~/.config/sway/swap-mouse toggle"
+Keywords=mouse;left;right;handed;click;
+Terminal=false
+Categories=Settings;
